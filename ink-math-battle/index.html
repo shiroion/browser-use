@@ -25,10 +25,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
 .brand{background:none;border:0;font-family:var(--f-display);font-size:1.7rem;font-weight:700;letter-spacing:.12em;padding:0;display:flex;align-items:center;gap:10px}
 .brand .stamp{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--cinnabar);color:var(--card);font-size:1.1rem;border-radius:4px;transform:rotate(-6deg);letter-spacing:0}
-.topright{display:flex;align-items:center;gap:10px}
+.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .chipbtn.homebtn{font-weight:700;background:var(--ink);color:var(--card)}
 .chipbtn.homebtn.armed{background:var(--cinnabar)}
-.chipbtn{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.chipbtn{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:.95rem;white-space:nowrap}
+@media (max-width:520px){.topright{gap:6px}.chipbtn{padding:3px 9px;font-size:.85rem}}
 .seal{display:flex;align-items:baseline;gap:6px;background:var(--cinnabar);color:var(--card);padding:4px 14px;border-radius:6px;box-shadow:2px 2px 0 var(--ink)}
 .seal b{font-size:1.45rem;font-variant-numeric:tabular-nums;font-family:var(--f-display)}
 .seal small{font-size:.85rem}
@@ -281,6 +282,41 @@ svg.art{display:block;overflow:visible}
 .wb-form input{font-size:1.2rem;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);width:9em;min-width:0}
 .wb-del{margin-left:auto}.wb-msg{font-weight:700;flex-basis:100%}
 .wb-empty{text-align:center;font-size:1.3rem;padding:30px;background:var(--card);border:2px dashed var(--ink);border-radius:14px}
+/* tower banner on the map */
+.towerban{position:relative;display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:16px;align-items:stretch;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-bottom:14px;overflow:hidden;isolation:isolate;background:var(--tsky);box-shadow:4px 4px 0 var(--ink);animation:tbIn .5s ease-out}
+@keyframes tbIn{from{opacity:0;transform:translateY(14px)}}
+.tb-bg{position:absolute;inset:0;z-index:-1;opacity:.35;pointer-events:none}.tb-bg svg{width:100%;height:100%;display:block}
+.tb-tower{position:relative;min-height:0}.tb-tower>svg{width:100%;height:auto;display:block;max-height:420px}
+.tb-tower .lit{animation:winGlow 2.4s ease-in-out infinite}
+@keyframes winGlow{50%{opacity:.55}}
+.tb-tower .tflag{transform-box:fill-box;transform-origin:0 50%;animation:flagWave 1.8s ease-in-out infinite}
+@keyframes flagWave{50%{transform:scaleX(.8) skewY(6deg)}}
+.tb-tower .tfloor.cur rect:first-child{stroke:var(--tglow);stroke-width:4}
+.tb-hero{position:absolute;left:4%;transform:translateY(-70%);display:flex;flex-direction:column;align-items:center;animation:heroClimb 1.4s ease-out both;z-index:2}
+.tb-hero span svg{width:54px;height:66px;display:block}
+.tb-hero b{font-size:.72rem;background:var(--cinnabar);color:var(--card);border-radius:999px;padding:1px 8px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+@keyframes heroClimb{from{top:96%;opacity:0}30%{opacity:1}}
+.tb-info{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tb-info h3{font-size:1.7rem;margin:0}
+.tb-prog{display:flex;align-items:center;gap:10px;font-weight:700}.tb-bar{flex:1;height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:hidden}.tb-bar i{display:block;height:100%;background:var(--jade)}
+.tb-now{margin:0;font-size:1.05rem}.tb-now.lockt{color:var(--cinnabar);font-weight:700}
+.tb-bosses{display:flex;gap:8px;flex-wrap:wrap}
+.tb-boss{display:flex;flex-direction:column;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:4px 6px;width:96px}
+.tb-boss svg{width:70px;height:82px}.tb-boss small{font-size:.75rem;font-weight:700;text-align:center;line-height:1.2}
+.tb-boss.beat{border-color:var(--jade);box-shadow:inset 0 0 0 2px var(--jade)}
+.tb-monlab{font-size:.9rem;font-weight:700}
+.tb-mons{display:flex;gap:4px;flex-wrap:wrap}.tb-mon{width:44px;height:52px;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;display:grid;place-items:center}.tb-mon svg{width:40px;height:48px}
+.tb-mon.unseen svg,.nart.unseen svg,.tb-boss.unseen svg{filter:brightness(0);opacity:.35}
+/* monster portraits on level buttons */
+.node{width:68px;height:auto;min-height:74px;border-radius:14px;flex-direction:column;padding:3px 2px 2px;gap:0;display:flex;align-items:center;justify-content:flex-end}
+.node.boss{width:84px;border-radius:14px;padding:3px 6px 2px}
+.node .nart{display:block;width:56px;height:52px;pointer-events:none}.node .nart svg{width:100%;height:100%}
+.node.boss .nart{width:72px;height:56px}
+.node .nlab{font-size:.8rem;line-height:1.2;white-space:nowrap}
+.node.done,.node.boss.done{background:#dcefe2;color:#2e6a4a;border-color:#2e6a4a}
+.node.done .nlab{font-weight:800}
+@media (max-width:640px){.towerban{grid-template-columns:1fr}.tb-tower>svg{max-height:300px}}
+@media (prefers-reduced-motion:reduce){.towerban,.tb-hero,.tb-hero b,.tb-tower .lit,.tb-tower .tflag{animation:none}}
 .wl{background:var(--cinnabar);color:var(--card);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.9rem;white-space:nowrap}
 .partbox{border:3px solid var(--gold);background:var(--card);border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;gap:6px;max-width:640px;text-align:left;font-size:1.05rem}
 .partbox h3{font-size:1.8rem;color:var(--cinnabar);text-align:center}
@@ -2468,6 +2504,44 @@ function renderBook(){const el=$('#scr-book');S.seen=S.seen||{};const mons=monst
   return `<div class="bookcard ${sn?'':'unseen'} ${m.boss?'boss':''}">${ART[m.art](m.opt||{})}<b>${sn?m.name:'？？？'}</b><p class="muted">${m.C.name}${m.boss?' · 首领':''}</p>${sn&&m.boss&&S.trophies&&S.trophies[m.key]?`<p class="trophy">首领奖杯 ×${S.trophies[m.key]}</p>`:''}${sn&&m.boss&&S.hardTro&&S.hardTro[m.key]?`<p class="trophy" style="color:var(--cinnabar)">困难奖杯 ×${S.hardTro[m.key]}</p>`:''}${sn?`<p>大招：${s1?s1.name:''}${s2?'、'+s2.name:''}</p><p class="muted">${bh.blk>=.3?'爱格挡 ':''}${bh.ctr>=.25?'爱反击':''}</p>`:'<p class="muted">还没遇到</p>'}</div>`}).join('')}</div>`).join('')}`;
  $('#bkBack').onclick=renderHome;show('book')}
 
+
+/* ============ map details: a drawn tower per tab, monster portraits on level buttons ============ */
+const TOWER_THEME={1:{wall:'#3a3430',roof:'#b5352b',glow:'#f2b62e',sky:'#efe6cf'},2:{wall:'#5f7d9a',roof:'#2f6fb0',glow:'#fff3a0',sky:'#dceef6'},3:{wall:'#2c6f8a',roof:'#1f4a5a',glow:'#9fe0f0',sky:'#cfe8ef'},4:{wall:'#8a2c1a',roof:'#d23a2a',glow:'#ffb02a',sky:'#f6dcc4'},5:{wall:'#1e2a24',roof:'#3a1a1a',glow:'#3aff9a',sky:'#c9d2cc'},6:{wall:'#2a1a3a',roof:'#7a3fa6',glow:'#d36aff',sky:'#d8d0e6'},7:{wall:'#7a5a1a',roof:'#c98f17',glow:'#fff1b8',sky:'#f4ead0'}};
+function monSeen(n){return !!(S.seen&&S.seen[n])}
+function nodeArt(C,l){const boss=l===5;const [n,a,o]=boss?[C.boss.name,C.boss.art,{}]:C.enemies[l-1];const f=ART[a];if(!f)return '';
+ return `<span class="nart ${monSeen(n)?'':'unseen'}">${f(o||{})}</span>`}
+function towerBanner(tid){const T=TOWERS.find(t=>t.id===tid);const th=TOWER_THEME[tid]||TOWER_THEME[1];const chs=CHAPTERS.filter(C=>(C.tower||1)===tid);if(!T||!chs.length)return '';
+ const n=chs.length,FH=62,W=300,top=70,H=top+n*FH+40;const done=chs.filter(C=>S.prog[C.id]>=5).length;
+ let cur=chs.findIndex(C=>!chLocked(C)&&S.prog[C.id]<5);if(cur<0)cur=done===n?n-1:-1;
+ let g=`<defs><linearGradient id="tw${tid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${th.wall}"/><stop offset=".5" stop-color="${th.wall}" stop-opacity=".82"/><stop offset="1" stop-color="${th.wall}"/></linearGradient></defs>`;
+ // stairs winding around the tower
+ g+=`<path d="M${W/2-120} ${H-14} ${chs.map((_,i)=>{const y=H-40-i*FH;return `Q${i%2?W/2+150:W/2-150} ${y-FH/2} ${W/2+(i%2?-118:118)} ${y-FH+6}`}).join(' ')}" fill="none" stroke="${th.glow}" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".75"/>`;
+ g+=`<rect x="${W/2-110}" y="${H-40}" width="220" height="16" rx="4" fill="${th.wall}"/><rect x="${W/2-126}" y="${H-26}" width="252" height="14" rx="4" fill="${th.wall}" opacity=".8"/>`;
+ chs.forEach((C,i)=>{const y=H-40-(i+1)*FH,w=190-i*(90/Math.max(1,n-1||1))*.6;const x=W/2-w/2;const isDone=S.prog[C.id]>=5,locked=chLocked(C),isCur=i===cur;
+  g+=`<g class="tfloor ${isCur?'cur':''}"><rect x="${x}" y="${y+12}" width="${w}" height="${FH-12}" fill="url(#tw${tid})" stroke="${INK}" stroke-width="2.5"/>`;
+  for(let k=0;k<3;k++){const wx=x+w*(.22+k*.28)-8;g+=`<rect x="${wx}" y="${y+24}" width="16" height="22" rx="8" fill="${isDone?th.glow:locked?'#1a1a1a':'#f6efd0'}" stroke="${INK}" stroke-width="1.5" ${isDone?'class="lit"':''}/>`}
+  g+=`<path d="M${x-22} ${y+16} Q${W/2} ${y-8} ${x+w+22} ${y+16} L${x+w+8} ${y+6} Q${W/2} ${y-14} ${x-8} ${y+6}Z" fill="${th.roof}" stroke="${INK}" stroke-width="2.5"/>`;
+  g+=`<circle cx="${x-20}" cy="${y+16}" r="4" fill="${th.glow}"/><circle cx="${x+w+20}" cy="${y+16}" r="4" fill="${th.glow}"/>`;
+  g+=`<text x="${W/2}" y="${y+FH-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#f6efd0">${C.name}</text>`;
+  if(isDone)g+=`<g transform="translate(${x+w-6} ${y+20})"><circle r="11" fill="#3f8a5a" stroke="${INK}" stroke-width="2"/><path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>`;
+  else if(locked)g+=`<g transform="translate(${x+w-6} ${y+20})"><rect x="-8" y="-3" width="16" height="12" rx="2" fill="#6d6a63" stroke="${INK}" stroke-width="1.5"/><path d="M-5 -3 Q-5 -11 0 -11 Q5 -11 5 -3" fill="none" stroke="${INK}" stroke-width="2"/></g>`;
+  g+=`</g>`});
+ const ty=H-40-n*FH;g+=`<path d="M${W/2} ${ty-4} L${W/2} ${ty-48}" stroke="${INK}" stroke-width="3"/><path class="tflag" d="M${W/2} ${ty-48} L${W/2+34} ${ty-40} L${W/2} ${ty-30}Z" fill="${th.roof}" stroke="${INK}" stroke-width="2"/><circle cx="${W/2}" cy="${ty-50}" r="5" fill="${th.glow}" stroke="${INK}" stroke-width="1.5"/>`;
+ const heroTop=cur>=0?((H-40-(cur+1)*FH+FH/2-6)/H*100):92;
+ const mons=[];chs.forEach(C=>{C.enemies.forEach(([nm,a,o])=>mons.push({nm,a,o,boss:false,C}));mons.push({nm:C.boss.name,a:C.boss.art,o:{},boss:true,C})});
+ const seenN=mons.filter(m=>monSeen(m.nm)).length;
+ return `<section class="towerban" style="--tsky:${th.sky};--tglow:${th.glow}">
+  <div class="tb-bg">${BG[chs[n-1].bg]()}</div>
+  <div class="tb-tower"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>
+   ${cur>=0&&T.open()?`<div class="tb-hero" style="top:${heroTop.toFixed(1)}%"><span>${ART[S.cur]()}</span><b>你在这里</b></div>`:''}</div>
+  <div class="tb-info"><h3>${T.name}</h3>
+   <div class="tb-prog"><span>已通关 <b>${done}/${n}</b> 层</span><span class="tb-bar"><i style="width:${n?done/n*100:0}%"></i></span></div>
+   ${T.open()?(cur>=0&&done<n?`<p class="tb-now">下一站：<b>${chs[cur].name}</b> · ${chs[cur].unit}</p>`:done===n?'<p class="tb-now"><b>这座塔已经全部通关！</b>可以回来刷金币和奖杯。</p>':''):`<p class="tb-now lockt">还没开启：${T.lock}</p>`}
+   <div class="tb-bosses">${chs.map(C=>`<div class="tb-boss ${S.prog[C.id]>=5?'beat':''} ${monSeen(C.boss.name)?'':'unseen'}" title="${monSeen(C.boss.name)?C.boss.name:'还没遇到'}">${ART[C.boss.art]?ART[C.boss.art]({}):''}<small>${S.prog[C.id]>=5?'✓ ':''}${monSeen(C.boss.name)?C.boss.name:'？？？'}</small></div>`).join('')}</div>
+   <div class="tb-monlab">这座塔的怪物（见过 ${seenN}/${mons.length}）</div>
+   <div class="tb-mons">${mons.filter(m=>!m.boss).map(m=>`<span class="tb-mon ${monSeen(m.nm)?'':'unseen'}" title="${monSeen(m.nm)?m.nm:'还没遇到'}">${ART[m.a]?ART[m.a](m.o||{}):''}</span>`).join('')}</div>
+  </div></section>`}
+
 /* ============ MAP ============ */
 let mapTab=1;
 function tower2Open(){return S.prog[5]>=5||!!S.t2open}
@@ -2482,9 +2556,10 @@ function renderMap(){if(!curPlayer){askName(renderMap);return}
  el.innerHTML=`<div class="map-head"><div class="row"><h2>选择关卡</h2>${worldLv()?`<span class="wl">怪物强化 Lv.${worldLv()}</span>`:''}</div>${S.mode==='hard'?`<div class="hlvbox"><b>选择怪物强度：</b><div class="hlvrow">${HARD_LV.map((h,i)=>`<button type="button" class="hlv ${curHardLv===i+1?'on':''}" data-hlv="${i+1}"><b>${h.n} · ${h.tag}</b><small>生命×${h.hp} 攻击×${h.atk}</small><small class="rw">金币×${h.coin}${h.chest?` · 神话宝箱`:''}</small>${i===4?'<small class="rw">开局金币 3000</small>':''}${(()=>{const f=hlvInfo(i+1);return f&&curHardLv!==i+1?`<small>存档：${f.coins} 金币</small>`:''})()}</button>`).join('')}</div><span class="muted" style="font-size:.85rem">怪物越强，奖励越多！（在困难模式原有奖励上再乘）每个强度都是<b>独立存档</b>，金币不能带到别的强度或模式。</span></div>`:''}
  <div class="curhero">${ART[S.cur]()}<div><b>${CHARS[S.cur].name}</b><div class="muted" style="font-size:.85rem">攻击 ${hs.atk} · 生命 ${hs.hp}</div></div><button class="chipbtn" id="mGear" type="button">换角色/装备</button></div></div>
  <div class="tabs">${TOWERS.map(t=>`<button type="button" class="tab ${mapTab===t.id?'on':''}" data-tab="${t.id}">${t.name}${t.open()?'':'（'+t.lock+'）'}</button>`).join('')}</div>
+ ${towerBanner(mapTab)}
  <div class="chapters">${CHAPTERS.filter(C=>(C.tower||1)===mapTab).map(C=>{const locked=chLocked(C);const p=S.prog[C.id];
   return `<div class="chapter ${locked?'locked':''}"><div class="scene">${BG[C.bg]()}</div><div><h3>${C.name}</h3><div class="unit">${C.unit}</div></div>
-  <div class="nodes">${[1,2,3,4,5].map(l=>{const done=p>=l,open=!locked&&l<=p+1;return `${l>1?'<span class="link"></span>':''}<button type="button" class="node ${l===5?'boss':''} ${done?'done':''} ${open&&!done?'next':''}" data-ch="${C.id}" data-lv="${l}" ${open?'':'disabled'} title="${l===5?C.boss.name:C.enemies[l-1][0]}">${l===5?'首领':l}</button>`}).join('')}</div>
+  <div class="nodes">${[1,2,3,4,5].map(l=>{const done=p>=l,open=!locked&&l<=p+1;return `${l>1?'<span class="link"></span>':''}<button type="button" class="node ${l===5?'boss':''} ${done?'done':''} ${open&&!done?'next':''}" data-ch="${C.id}" data-lv="${l}" ${open?'':'disabled'} title="${l===5?C.boss.name:C.enemies[l-1][0]}">${nodeArt(C,l)}<span class="nlab">${done?'✓ ':''}${l===5?'首领':'第'+l+'关'}</span></button>`}).join('')}</div>
   <div class="bossline"><b>首领：${C.boss.name}</b> <span class="muted">— ${C.boss.desc}</span></div>
   ${locked?`<div class="lockmsg">${C.id===5?'打败前四个单元中任意三个首领后开启':C.id===6?'打败第一塔的墨魔王后开启':C.id===9?'打败第二塔的天狗后开启':C.id===11?'打败第三塔的东海龙王后开启':C.id===13?'打败第四塔的三足金蟾后开启':C.id===15?'打败第五塔的幽冥鬼帝后开启':'打败上一层的首领后开启'}</div>`:''}</div>`}).join('')}</div>`;
  el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{mapTab=+b.dataset.tab;renderMap()});
